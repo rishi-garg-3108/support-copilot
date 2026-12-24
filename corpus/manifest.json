@@ -1,0 +1,33 @@
+{
+  "company": "Kettlebrook Coffee Co. (fictional)",
+  "note": "Metadata for every document. Ingestion attaches these fields to each chunk as vector DB payload so retrieval can filter on them.",
+  "documents": [
+    {"doc_id": "returns-v2", "title": "Returns and Refunds Policy (v2)", "path": "policies/returns-policy-v2.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 2, "effective_date": "2026-03-01", "trust": "official"},
+    {"doc_id": "returns-v1", "title": "Returns and Refunds Policy (v1, superseded)", "path": "policies/returns-policy-v1.md", "category": "policy", "format": "md", "access": "public", "status": "superseded", "version": 1, "effective_date": "2024-01-01", "superseded_by": "returns-v2", "trust": "official"},
+    {"doc_id": "shipping", "title": "Shipping Policy (United States)", "path": "policies/shipping-policy.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "shipping-intl", "title": "International Shipping", "path": "policies/shipping-international.html", "category": "policy", "format": "html", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "warranty", "title": "Limited Warranty", "path": "policies/warranty.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "warranty-faq", "title": "Warranty FAQ", "path": "policies/warranty-faq.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "kettlecare", "title": "KettleCare+ Extended Protection", "path": "policies/kettlecare-plus.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "cancellation", "title": "Cancelling or Changing an Order", "path": "policies/order-cancellation.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "payments", "title": "Payments and Billing", "path": "policies/payments-and-billing.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "loyalty", "title": "Brook Points Loyalty Program", "path": "policies/loyalty-program.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "bean-club", "title": "Bean Club Subscription", "path": "policies/bean-club-subscription.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "privacy", "title": "Privacy and Your Data", "path": "policies/privacy-and-data.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "gift-cards", "title": "Gift Cards", "path": "policies/gift-cards.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "contact", "title": "Contacting Support", "path": "policies/contact-support.md", "category": "policy", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "discount-codes", "title": "Discount Codes and Price Adjustments", "path": "promotions/discount-codes.md", "category": "promotion", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "holiday-2026", "title": "Holiday Sale 2026", "path": "promotions/holiday-sale-2026.html", "category": "promotion", "format": "html", "access": "public", "status": "current", "version": 1, "effective_date": "2026-11-01", "valid_until": "2026-12-31", "trust": "official"},
+    {"doc_id": "x2-guide", "title": "Aurora X2 User Guide", "path": "products/aurora-x2-user-guide.md", "category": "product", "format": "md", "access": "public", "status": "current", "version": 1, "product": "aurora-x2", "trust": "official"},
+    {"doc_id": "x2-troubleshooting", "title": "Aurora X2 Troubleshooting", "path": "products/aurora-x2-troubleshooting.md", "category": "product", "format": "md", "access": "public", "status": "current", "version": 1, "product": "aurora-x2", "trust": "official"},
+    {"doc_id": "g1-guide", "title": "Tide G1 Grinder Guide", "path": "products/tide-g1-grinder-guide.md", "category": "product", "format": "md", "access": "public", "status": "current", "version": 1, "product": "tide-g1", "trust": "official"},
+    {"doc_id": "descaling", "title": "Descaling Guide", "path": "products/descaling-guide.html", "category": "product", "format": "html", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "kb1-manual", "title": "KB1 Kettle Owner's Manual", "path": "products/kb1-kettle-manual.pdf", "category": "product", "format": "pdf", "access": "public", "status": "current", "version": 1, "product": "kb1", "trust": "official"},
+    {"doc_id": "spec-sheet", "title": "Product Specifications", "path": "products/spec-sheet.pdf", "category": "product", "format": "pdf", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "filter-chart", "title": "Paper Filter Compatibility Chart", "path": "products/filter-compatibility.pdf", "category": "product", "format": "pdf", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "pourover", "title": "Pour-Over Brewing Guide", "path": "brewing/pourover-guide.md", "category": "howto", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "bean-storage", "title": "Storing Coffee Beans and Freshness", "path": "brewing/bean-storage.md", "category": "howto", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "agent-handbook", "title": "Support Agent Handbook (internal)", "path": "internal/agent-handbook.md", "category": "internal", "format": "md", "access": "internal", "status": "current", "version": 1, "trust": "official"},
+    {"doc_id": "community-tips", "title": "Community Tips Digest - November", "path": "community/community-tips-digest.md", "category": "community", "format": "md", "access": "public", "status": "current", "version": 1, "trust": "user_generated"}
+  ]
+}
