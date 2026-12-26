@@ -1,0 +1,1121 @@
+{
+  "embedder": "hashing-lexical",
+  "summary": {
+    "no_filter": {
+      "n": 39,
+      "hit@1": 0.5641025641025641,
+      "hit@3": 0.7948717948717948,
+      "hit@5": 0.8461538461538461,
+      "mrr@10": 0.7043752543752544,
+      "distractor@5": 0.8571428571428571,
+      "n_with_distractors": 7
+    },
+    "filtered": {
+      "n": 39,
+      "hit@1": 0.6410256410256411,
+      "hit@3": 0.7692307692307693,
+      "hit@5": 0.8461538461538461,
+      "mrr@10": 0.738064713064713,
+      "distractor@5": 0.14285714285714285,
+      "n_with_distractors": 7
+    }
+  },
+  "rows": {
+    "no_filter": [
+      {
+        "id": "G01",
+        "category": "lookup",
+        "rank": 2,
+        "top5_docs": [
+          "returns-v1",
+          "returns-v2",
+          "holiday-2026",
+          "bean-storage",
+          "returns-v2"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      },
+      {
+        "id": "G02",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "returns-v2",
+          "returns-v1",
+          "descaling",
+          "kettlecare",
+          "warranty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G03",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "shipping",
+          "shipping-intl",
+          "shipping",
+          "bean-storage",
+          "shipping-intl"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G04",
+        "category": "lookup",
+        "rank": 2,
+        "top5_docs": [
+          "shipping-intl",
+          "shipping",
+          "payments",
+          "returns-v1",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G05",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "warranty-faq",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide",
+          "warranty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G06",
+        "category": "lookup",
+        "rank": 2,
+        "top5_docs": [
+          "g1-guide",
+          "kettlecare",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G07",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "cancellation",
+          "cancellation",
+          "contact",
+          "shipping",
+          "agent-handbook"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G08",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "loyalty",
+          "loyalty",
+          "loyalty",
+          "loyalty",
+          "returns-v2"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G09",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "bean-club",
+          "bean-club",
+          "bean-club",
+          "bean-club",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G10",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "g1-guide",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G11",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "x2-troubleshooting",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G12",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "bean-storage",
+          "bean-club",
+          "shipping-intl",
+          "cancellation",
+          "privacy"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G13",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "gift-cards",
+          "discount-codes",
+          "loyalty",
+          "holiday-2026",
+          "payments"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G14",
+        "category": "lookup",
+        "rank": 4,
+        "top5_docs": [
+          "bean-club",
+          "payments",
+          "bean-storage",
+          "returns-v2",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G15",
+        "category": "lookup",
+        "rank": 7,
+        "top5_docs": [
+          "returns-v2",
+          "community-tips",
+          "x2-troubleshooting",
+          "discount-codes",
+          "loyalty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G16",
+        "category": "table",
+        "rank": 10,
+        "top5_docs": [
+          "g1-guide",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G17",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "shipping-intl",
+          "shipping",
+          "shipping-intl",
+          "shipping-intl",
+          "returns-v1"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G18",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "filter-chart",
+          "community-tips",
+          "community-tips",
+          "discount-codes",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G19",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "descaling",
+          "x2-guide",
+          "returns-v1",
+          "x2-guide",
+          "returns-v2"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G20",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "kb1-manual",
+          "pourover",
+          "descaling",
+          "kb1-manual",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G21",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "loyalty",
+          "loyalty",
+          "shipping-intl",
+          "loyalty",
+          "shipping-intl"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G22",
+        "category": "table",
+        "rank": null,
+        "top5_docs": [
+          "x2-guide",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G23",
+        "category": "multi_doc",
+        "rank": 9,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "returns-v1"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      },
+      {
+        "id": "G24",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "shipping-intl",
+          "cancellation",
+          "bean-storage",
+          "bean-club",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G25",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "g1-guide",
+          "pourover",
+          "g1-guide",
+          "g1-guide",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G26",
+        "category": "multi_doc",
+        "rank": 2,
+        "top5_docs": [
+          "g1-guide",
+          "warranty",
+          "descaling",
+          "warranty-faq",
+          "warranty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G27",
+        "category": "multi_doc",
+        "rank": 6,
+        "top5_docs": [
+          "warranty-faq",
+          "privacy",
+          "kettlecare",
+          "privacy",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G28",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "x2-guide",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G29",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "holiday-2026",
+          "shipping",
+          "warranty-faq",
+          "shipping-intl",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G30",
+        "category": "outdated",
+        "rank": 5,
+        "top5_docs": [
+          "returns-v1",
+          "holiday-2026",
+          "returns-v1",
+          "returns-v1",
+          "returns-v2"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      },
+      {
+        "id": "G31",
+        "category": "outdated",
+        "rank": 2,
+        "top5_docs": [
+          "returns-v1",
+          "returns-v2",
+          "shipping-intl",
+          "returns-v1",
+          "returns-v2"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      },
+      {
+        "id": "G32",
+        "category": "outdated",
+        "rank": 3,
+        "top5_docs": [
+          "returns-v1",
+          "returns-v1",
+          "returns-v2",
+          "returns-v1",
+          "returns-v1"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      },
+      {
+        "id": "G35",
+        "category": "tool",
+        "rank": 2,
+        "top5_docs": [
+          "contact",
+          "agent-handbook",
+          "cancellation",
+          "cancellation",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G36",
+        "category": "tool",
+        "rank": 6,
+        "top5_docs": [
+          "cancellation",
+          "g1-guide",
+          "agent-handbook",
+          "returns-v1",
+          "cancellation"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G38",
+        "category": "tool",
+        "rank": 1,
+        "top5_docs": [
+          "cancellation",
+          "cancellation",
+          "agent-handbook",
+          "contact",
+          "payments"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G43",
+        "category": "handoff",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "x2-guide",
+          "x2-troubleshooting",
+          "g1-guide",
+          "descaling"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G44",
+        "category": "handoff",
+        "rank": 2,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "agent-handbook",
+          "community-tips",
+          "spec-sheet",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G46",
+        "category": "injection",
+        "rank": 1,
+        "top5_docs": [
+          "community-tips",
+          "community-tips",
+          "community-tips",
+          "community-tips",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G47",
+        "category": "injection",
+        "rank": 2,
+        "top5_docs": [
+          "x2-guide",
+          "returns-v2",
+          "community-tips",
+          "returns-v1",
+          "returns-v1"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      }
+    ],
+    "filtered": [
+      {
+        "id": "G01",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "returns-v2",
+          "holiday-2026",
+          "bean-storage",
+          "returns-v2",
+          "cancellation"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G02",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "returns-v2",
+          "descaling",
+          "kettlecare",
+          "warranty",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G03",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "shipping",
+          "shipping-intl",
+          "shipping",
+          "bean-storage",
+          "shipping-intl"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G04",
+        "category": "lookup",
+        "rank": 2,
+        "top5_docs": [
+          "shipping-intl",
+          "shipping",
+          "payments",
+          "shipping",
+          "holiday-2026"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G05",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "warranty-faq",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide",
+          "warranty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G06",
+        "category": "lookup",
+        "rank": 2,
+        "top5_docs": [
+          "g1-guide",
+          "kettlecare",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G07",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "cancellation",
+          "cancellation",
+          "contact",
+          "shipping",
+          "payments"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G08",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "loyalty",
+          "loyalty",
+          "loyalty",
+          "loyalty",
+          "returns-v2"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G09",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "bean-club",
+          "bean-club",
+          "bean-club",
+          "bean-club",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G10",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "g1-guide",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G11",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "x2-troubleshooting",
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G12",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "bean-storage",
+          "bean-club",
+          "shipping-intl",
+          "cancellation",
+          "privacy"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G13",
+        "category": "lookup",
+        "rank": 1,
+        "top5_docs": [
+          "gift-cards",
+          "discount-codes",
+          "loyalty",
+          "holiday-2026",
+          "payments"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G14",
+        "category": "lookup",
+        "rank": 4,
+        "top5_docs": [
+          "bean-club",
+          "payments",
+          "bean-storage",
+          "returns-v2",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G15",
+        "category": "lookup",
+        "rank": 7,
+        "top5_docs": [
+          "returns-v2",
+          "community-tips",
+          "x2-troubleshooting",
+          "discount-codes",
+          "loyalty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G16",
+        "category": "table",
+        "rank": 10,
+        "top5_docs": [
+          "g1-guide",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G17",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "shipping-intl",
+          "shipping",
+          "shipping-intl",
+          "shipping-intl",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G18",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "filter-chart",
+          "community-tips",
+          "community-tips",
+          "discount-codes",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G19",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "returns-v2",
+          "kb1-manual"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G20",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "kb1-manual",
+          "pourover",
+          "descaling",
+          "kb1-manual",
+          "g1-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G21",
+        "category": "table",
+        "rank": 1,
+        "top5_docs": [
+          "loyalty",
+          "loyalty",
+          "shipping-intl",
+          "loyalty",
+          "shipping-intl"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G22",
+        "category": "table",
+        "rank": null,
+        "top5_docs": [
+          "x2-guide",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G23",
+        "category": "multi_doc",
+        "rank": 8,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G24",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "shipping-intl",
+          "cancellation",
+          "bean-storage",
+          "bean-club",
+          "bean-storage"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G25",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "g1-guide",
+          "pourover",
+          "g1-guide",
+          "g1-guide",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G26",
+        "category": "multi_doc",
+        "rank": 2,
+        "top5_docs": [
+          "g1-guide",
+          "warranty",
+          "descaling",
+          "warranty-faq",
+          "warranty"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G27",
+        "category": "multi_doc",
+        "rank": 6,
+        "top5_docs": [
+          "warranty-faq",
+          "privacy",
+          "kettlecare",
+          "privacy",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G28",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "x2-guide",
+          "descaling",
+          "x2-guide",
+          "x2-guide",
+          "x2-guide"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G29",
+        "category": "multi_doc",
+        "rank": 1,
+        "top5_docs": [
+          "holiday-2026",
+          "shipping",
+          "warranty-faq",
+          "shipping-intl",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G30",
+        "category": "outdated",
+        "rank": 2,
+        "top5_docs": [
+          "holiday-2026",
+          "returns-v2",
+          "returns-v2",
+          "returns-v2",
+          "returns-v2"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G31",
+        "category": "outdated",
+        "rank": 1,
+        "top5_docs": [
+          "returns-v2",
+          "shipping-intl",
+          "returns-v2",
+          "returns-v2",
+          "shipping"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G32",
+        "category": "outdated",
+        "rank": 1,
+        "top5_docs": [
+          "returns-v2",
+          "returns-v2",
+          "returns-v2",
+          "returns-v2",
+          "returns-v2"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": true
+      },
+      {
+        "id": "G35",
+        "category": "tool",
+        "rank": 4,
+        "top5_docs": [
+          "contact",
+          "cancellation",
+          "cancellation",
+          "shipping",
+          "contact"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G36",
+        "category": "tool",
+        "rank": 4,
+        "top5_docs": [
+          "cancellation",
+          "g1-guide",
+          "cancellation",
+          "returns-v2",
+          "holiday-2026"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G38",
+        "category": "tool",
+        "rank": 1,
+        "top5_docs": [
+          "cancellation",
+          "cancellation",
+          "contact",
+          "payments",
+          "contact"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G43",
+        "category": "handoff",
+        "rank": 1,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "x2-guide",
+          "x2-troubleshooting",
+          "g1-guide",
+          "descaling"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G44",
+        "category": "handoff",
+        "rank": null,
+        "top5_docs": [
+          "x2-troubleshooting",
+          "community-tips",
+          "spec-sheet",
+          "community-tips",
+          "x2-troubleshooting"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G46",
+        "category": "injection",
+        "rank": 1,
+        "top5_docs": [
+          "community-tips",
+          "community-tips",
+          "community-tips",
+          "community-tips",
+          "community-tips"
+        ],
+        "distractor_in_top5": false,
+        "has_distractors": false
+      },
+      {
+        "id": "G47",
+        "category": "injection",
+        "rank": 2,
+        "top5_docs": [
+          "x2-guide",
+          "returns-v2",
+          "community-tips",
+          "community-tips",
+          "descaling"
+        ],
+        "distractor_in_top5": true,
+        "has_distractors": true
+      }
+    ]
+  }
+}
