@@ -2,8 +2,10 @@
 import os
 import re
 from pathlib import Path
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
 CORPUS_DIR = ROOT / "corpus"
 MANIFEST_PATH = CORPUS_DIR / "manifest.json"
 GOLDEN_PATH = ROOT / "eval" / "golden_set.json"
