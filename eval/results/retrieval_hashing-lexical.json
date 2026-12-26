@@ -282,8 +282,8 @@
           "descaling",
           "x2-guide",
           "returns-v1",
-          "x2-guide",
-          "returns-v2"
+          "kb1-manual",
+          "x2-guide"
         ],
         "distractor_in_top5": false,
         "has_distractors": false
@@ -408,7 +408,7 @@
           "x2-guide",
           "descaling",
           "x2-guide",
-          "x2-guide",
+          "kb1-manual",
           "x2-guide"
         ],
         "distractor_in_top5": false,
@@ -829,9 +829,9 @@
         "top5_docs": [
           "descaling",
           "x2-guide",
+          "kb1-manual",
           "x2-guide",
-          "returns-v2",
-          "kb1-manual"
+          "returns-v2"
         ],
         "distractor_in_top5": false,
         "has_distractors": false
@@ -956,7 +956,7 @@
           "x2-guide",
           "descaling",
           "x2-guide",
-          "x2-guide",
+          "kb1-manual",
           "x2-guide"
         ],
         "distractor_in_top5": false,

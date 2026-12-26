@@ -39,28 +39,34 @@ def _table_to_markdown(rows: list[list[str | None]]) -> str:
     return "\n".join(lines)
 
 
+def _text_between(page, boxes, start: float, end: float) -> str:
+    """Text whose top edge is between two heights on the page, leaving out anything inside a table."""
+
+    def keep(obj):
+        if not start <= obj["top"] < end:
+            return False
+        x0, top, x1, bottom = obj["x0"], obj["top"], obj["x1"], obj["bottom"]
+        return not any(
+            x0 >= b[0] - 1 and x1 <= b[2] + 1 and top >= b[1] - 1 and bottom <= b[3] + 1 for b in boxes
+        )
+
+    return (page.filter(keep).extract_text() or "").strip()
+
+
 def load_pdf(path: Path) -> str:
-    """Extract text outside tables as plain text, and each table as a markdown table."""
+    """Extract text and tables in reading order, so each table stays under the text that introduces it."""
     parts: list[str] = []
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
-            tables = page.find_tables()
+            tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])  # top to bottom
             boxes = [t.bbox for t in tables]
-
-            def outside(obj, boxes=boxes):
-                x0, top, x1, bottom = obj["x0"], obj["top"], obj["x1"], obj["bottom"]
-                return not any(
-                    x0 >= b[0] - 1 and x1 <= b[2] + 1 and top >= b[1] - 1 and bottom <= b[3] + 1 for b in boxes
-                )
-
-            text = (page.filter(outside).extract_text() or "").strip()
-            if text:
-                parts.append(text)
+            start = float("-inf")
             for t in tables:
-                md = _table_to_markdown(t.extract())
-                if md:
-                    parts.append(md)
-    return "\n\n".join(parts)
+                parts.append(_text_between(page, boxes, start, t.bbox[1]))
+                parts.append(_table_to_markdown(t.extract()))
+                start = t.bbox[1]
+            parts.append(_text_between(page, boxes, start, float("inf")))
+    return "\n\n".join(p for p in parts if p)
 
 
 LOADERS = {"md": load_markdown, "html": load_html, "pdf": load_pdf}
