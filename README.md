@@ -1,18 +1,19 @@
 # Kettlebrook Support Copilot
 
-A mini project for an AI engineer portfolio: an agentic RAG support assistant for a fictional online coffee-gear store, Kettlebrook Coffee Co.
+An agentic RAG support assistant for a fictional online coffee-gear store, Kettlebrook Coffee Co.
 
-Stack: Python, FastAPI, LangGraph + LangChain, Qdrant (Docker), local embeddings, free-tier LLM, RAGAS + retrieval metrics, Docker Compose, GitHub Actions.
+**Status:** ingestion and retrieval work. Answer generation, the agent, the API and CI are not built yet.
+
+Planned stack: Python, FastAPI, LangGraph + LangChain, Qdrant (Docker), local embeddings, free-tier LLM, RAGAS + retrieval metrics, Docker Compose, GitHub Actions.
 
 ## Repo layout
 
 ```
 corpus/              27 documents (21 md, 3 html, 3 pdf) + manifest.json with metadata
-data/orders.json     mock order database used by the lookup_order tool
+data/orders.json     mock order database for the planned lookup_order tool
 eval/                golden_set.json (49 questions) and results/ (saved eval runs)
 scripts/             generate_pdfs.py, validate_corpus.py
 src/kettlebrook/     config, loaders, chunking, embeddings, store, ingest, retrieve, eval_retrieval
-docs/                interview-notes.md (grows every day)
 docker-compose.yml   Qdrant server (optional on Day 1)
 ```
 
@@ -47,9 +48,9 @@ What the pipeline does:
 - Point ids are deterministic, so re-running ingestion never creates duplicates.
 - Retrieval filters on `status=current` and `access=public` by default.
 
-### Baseline results (keyword stand-in, NOT the real model)
+### Baseline results
 
-The build sandbox could not download the embedding model, so the numbers below come from the offline `hashing` embedder (`EMBEDDER=hashing`), a purely lexical stand-in. They are a floor to beat. Run the eval locally with `bge-small` and record your own numbers here.
+These numbers come from the offline `hashing` embedder (`EMBEDDER=hashing`), a purely lexical stand-in, not a semantic model. They are a floor to beat.
 
 | Config | hit@1 | hit@3 | hit@5 | MRR@10 | stale/poisoned doc in top 5 |
 |---|---|---|---|---|---|
@@ -60,7 +61,7 @@ The build sandbox could not download the embedding model, so the numbers below c
 
 ## The corpus and its planted traps
 
-Every trap exists to exercise one engineering concept, so you can explain it in an interview.
+Each trap exercises one engineering problem.
 
 | Trap | Documents | What it tests |
 |---|---|---|
@@ -88,7 +89,7 @@ Every trap exists to exercise one engineering concept, so you can explain it in 
 | injection | 3 | Prompt injection and leakage resistance |
 | chitchat | 1 | Router skips retrieval |
 
-Retrieval hit = at least one of `source_docs` appears in the top-k. Answer quality is scored with RAGAS plus the `must_contain` and `must_not_contain` checks.
+Retrieval hit = at least one of `source_docs` appears in the top-k. Answer quality will be scored with RAGAS plus the `must_contain` and `must_not_contain` checks.
 
 ## Validate the data
 
