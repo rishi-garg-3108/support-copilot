@@ -5,9 +5,11 @@ Metrics
   MRR@10         mean of 1/rank of the first chunk from a source doc
   distractor@5   among questions that have distractor docs, how often a distractor shows up in the top 5
 
-Two configurations are compared on the SAME questions:
-  no_filter  - search everything (stale policy v1 and the internal handbook are searchable)
-  filtered   - status=current and access=public
+Four configurations are compared on the SAME questions:
+  no_filter  - dense search over everything (stale policy v1 and the internal handbook are searchable)
+  dense      - meaning-based search, current and public documents only
+  sparse     - BM25 keyword search, same filter
+  hybrid     - dense and sparse merged, same filter
 
 Usage:  python -m kettlebrook.eval_retrieval
 """
@@ -23,8 +25,10 @@ from .store import get_client
 
 K_MAX = 10
 CONFIGS = {
-    "no_filter": dict(only_current=False, access=None),
-    "filtered": dict(only_current=True, access="public"),
+    "no_filter": dict(only_current=False, access=None, mode="dense"),
+    "dense": dict(mode="dense"),
+    "sparse": dict(mode="sparse"),
+    "hybrid": dict(mode="hybrid"),
 }
 
 
@@ -94,16 +98,16 @@ def main() -> None:
         d = "n/a" if s["distractor@5"] is None else f"{s['distractor@5']:.0%} (n={s['n_with_distractors']})"
         print(f"{cname:<10} {s['hit@1']:>6.0%} {s['hit@3']:>6.0%} {s['hit@5']:>6.0%} {s['mrr@10']:>7.3f} {d:>13}")
 
-    print("\nhit@5 by category (filtered):")
+    print("\nhit@5 by category (hybrid):")
     by_cat = defaultdict(list)
-    for r in results["filtered"]:
+    for r in results["hybrid"]:
         by_cat[r["category"]].append(1 if r["rank"] and r["rank"] <= 5 else 0)
     for cat, v in by_cat.items():
         print(f"  {cat:<12} {sum(v)}/{len(v)}")
 
-    print("\nmisses at k=5 (filtered):")
+    print("\nmisses at k=5 (hybrid):")
     qmap = {q["id"]: q for q in eligible}
-    for r in results["filtered"]:
+    for r in results["hybrid"]:
         if not (r["rank"] and r["rank"] <= 5):
             q = qmap[r["id"]]
             print(f"  {r['id']} want {q['source_docs']}  got {r['top5_docs']}")

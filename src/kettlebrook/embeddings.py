@@ -7,18 +7,11 @@
 from __future__ import annotations
 
 import math
-import re
 import zlib
 from typing import Protocol
 
 from . import config
-
-STOPWORDS = set(
-    "a an the and or of to in on for with at by from is are was were be been it this that these those my i me you your "
-    "do does did can could would should how what when where which who whom why if as but not no so than then there "
-    "about into over after before up out we our us have has had".split()
-)
-
+from .sparse import tokenize
 
 class Embedder(Protocol):
     name: str
@@ -49,13 +42,8 @@ class HashingEmbedder:
     name = "hashing-lexical"
     dim = 2048
 
-    @staticmethod
-    def _tokens(text: str) -> list[str]:
-        words = re.findall(r"[a-z0-9]+", text.lower())
-        return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words if w not in STOPWORDS]
-
     def _vec(self, text: str) -> list[float]:
-        toks = self._tokens(text)
+        toks = tokenize(text)
         counts: dict[int, float] = {}
         for t in toks:
             i = zlib.crc32(t.encode()) % self.dim

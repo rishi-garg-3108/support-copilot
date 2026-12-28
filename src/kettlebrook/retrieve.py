@@ -1,4 +1,4 @@
-"""Retrieval with metadata filters.
+"""Dense, sparse (BM25) or hybrid retrieval with metadata filters.
 
 Usage:  python -m kettlebrook.retrieve "how long do refunds take?"
 """
@@ -10,7 +10,10 @@ from dataclasses import dataclass
 from qdrant_client import QdrantClient, models
 
 from .embeddings import Embedder, get_embedder
+from .sparse import sparse_query
 from .store import collection_name, get_client
+
+CANDIDATES = 20  # how many results each search contributes before they are merged
 
 
 @dataclass
@@ -39,18 +42,42 @@ def search(
     *,
     only_current: bool = True,
     access: str | None = "public",
+    mode: str = "hybrid",  # "dense", "sparse" or "hybrid"
     embedder: Embedder | None = None,
     client: QdrantClient | None = None,
 ) -> list[Hit]:
     embedder = embedder or get_embedder()
     client = client or get_client()
-    res = client.query_points(
-        collection_name=collection_name(embedder),
-        query=embedder.embed_query(query),
-        query_filter=build_filter(only_current, access),
-        limit=k,
-        with_payload=True,
-    )
+    name = collection_name(embedder)
+    query_filter = build_filter(only_current, access)
+
+    if mode == "dense":
+        res = client.query_points(
+            name, query=embedder.embed_query(query), using="dense",
+            query_filter=query_filter, limit=k, with_payload=True,
+        )
+    elif mode == "sparse":
+        res = client.query_points(
+            name, query=sparse_query(query), using="sparse",
+            query_filter=query_filter, limit=k, with_payload=True,
+        )
+    elif mode == "hybrid":
+        # Run both searches, then merge by rank (Reciprocal Rank Fusion).
+        # The filter goes on each search, so excluded documents never become candidates.
+        res = client.query_points(
+            name,
+            prefetch=[
+                models.Prefetch(
+                    query=embedder.embed_query(query), using="dense", filter=query_filter, limit=CANDIDATES
+                ),
+                models.Prefetch(query=sparse_query(query), using="sparse", filter=query_filter, limit=CANDIDATES),
+            ],
+            query=models.FusionQuery(fusion=models.Fusion.RRF),
+            limit=k,
+            with_payload=True,
+        )
+    else:
+        raise ValueError(f"unknown search mode: {mode}")
     return [
         Hit(p.payload["doc_id"], p.payload["title"], p.payload["section"], p.payload["text"], p.score, p.payload)
         for p in res.points

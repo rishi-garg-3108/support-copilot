@@ -6,6 +6,7 @@ import uuid
 from qdrant_client import QdrantClient, models
 
 from . import config
+from .sparse import sparse_document
 
 _NAMESPACE = uuid.UUID("6f1c0b0e-4c53-4b9e-9d0a-5a1f3b7c2d11")
 KEYWORD_FIELDS = ["doc_id", "status", "access", "category", "trust"]
@@ -30,7 +31,9 @@ def ensure_collection(client: QdrantClient, name: str, dim: int, recreate: bool 
     if not exists:
         client.create_collection(
             collection_name=name,
-            vectors_config=models.VectorParams(size=dim, distance=models.Distance.COSINE),
+            # two vectors per chunk: "dense" for meaning, "sparse" for exact words
+            vectors_config={"dense": models.VectorParams(size=dim, distance=models.Distance.COSINE)},
+            sparse_vectors_config={"sparse": models.SparseVectorParams(modifier=models.Modifier.IDF)},
         )
     if config.QDRANT_URL:  # payload indexes only have an effect on a real server
         for field in KEYWORD_FIELDS:
@@ -44,7 +47,11 @@ def point_id(doc_id: str, chunk_index: int) -> str:
 
 def upsert(client: QdrantClient, name: str, payloads: list[dict], vectors: list[list[float]]) -> None:
     points = [
-        models.PointStruct(id=point_id(p["doc_id"], p["chunk_index"]), vector=v, payload=p)
+        models.PointStruct(
+            id=point_id(p["doc_id"], p["chunk_index"]),
+            vector={"dense": v, "sparse": sparse_document(p["text"])},
+            payload=p,
+        )
         for p, v in zip(payloads, vectors)
     ]
     client.upsert(collection_name=name, points=points)
