@@ -50,14 +50,16 @@ What the pipeline does:
 
 ### Baseline results
 
-These numbers come from the offline `hashing` embedder (`EMBEDDER=hashing`), a purely lexical stand-in, not a semantic model. They are a floor to beat.
+Dense retrieval over 39 scored questions. `hashing` is an offline keyword stand-in; `bge-small` is `BAAI/bge-small-en-v1.5`.
 
-| Config | hit@1 | hit@3 | hit@5 | MRR@10 | stale/poisoned doc in top 5 |
-|---|---|---|---|---|---|
-| no filter | 56% | 79% | 85% | 0.704 | 86% |
-| status=current + access=public | 64% | 77% | 85% | 0.738 | 14% |
+| Embedder | Config | hit@1 | hit@3 | hit@5 | MRR@10 | stale/poisoned doc in top 5 |
+|---|---|---|---|---|---|---|
+| hashing | no filter | 56% | 79% | 85% | 0.704 | 86% |
+| hashing | status=current + access=public | 64% | 77% | 85% | 0.738 | 14% |
+| bge-small | no filter | 64% | 90% | 97% | 0.774 | 86% |
+| bge-small | status=current + access=public | 69% | 92% | 97% | 0.810 | 0% |
 
-39 scored questions. Misses are mostly vocabulary mismatches (the question says "cost" or "heavy", the spec table says "Price" or "Weight"), which is what dense embeddings and hybrid search (Day 2) should fix.
+With the filter, `bge-small` beats the stand-in on every metric and misses one question at k=5 (G27, what a customer gets back for an opened machine). The last column covers only the 7 questions that have a stale or poisoned document, and the filter does not check `trust`, so user-written content can still be retrieved.
 
 ## The corpus and its planted traps
 
