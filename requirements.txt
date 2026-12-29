@@ -7,3 +7,4 @@ pdfplumber
 pypdf
 reportlab
 python-dotenv
+langchain-openai

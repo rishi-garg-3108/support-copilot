@@ -26,6 +26,19 @@ EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
 RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "20"))
 
+# Answering: any OpenAI-compatible API. The default is Google Gemini's free tier.
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
+LLM_API_KEY = os.getenv("LLM_API_KEY")
+
+# What the LLM gets to read. Dense search had the best hit@5 in the evaluation.
+SEARCH_MODE = os.getenv("SEARCH_MODE", "dense")
+RERANK = os.getenv("RERANK", "false").lower() == "true"
+TOP_K = int(os.getenv("TOP_K", "5"))
+
+# The mock world's date: order data and sale deadlines are written around it
+TODAY = os.getenv("TODAY", "2026-12-21")
+
 # Chunking
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "900"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
