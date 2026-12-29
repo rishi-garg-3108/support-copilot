@@ -22,6 +22,10 @@ COLLECTION_PREFIX = os.getenv("QDRANT_COLLECTION", "kettlebrook")
 EMBEDDER = os.getenv("EMBEDDER", "fastembed")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 
+# Reranking: a cross-encoder re-orders the best candidates (about 80 MB, downloaded on first use)
+RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
+RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "20"))
+
 # Chunking
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "900"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))

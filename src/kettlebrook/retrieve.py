@@ -9,7 +9,9 @@ from dataclasses import dataclass
 
 from qdrant_client import QdrantClient, models
 
+from . import config
 from .embeddings import Embedder, get_embedder
+from .rerank import Reranker, get_reranker
 from .sparse import sparse_query
 from .store import collection_name, get_client
 
@@ -43,6 +45,8 @@ def search(
     only_current: bool = True,
     access: str | None = "public",
     mode: str = "hybrid",  # "dense", "sparse" or "hybrid"
+    rerank: bool = False,
+    reranker: Reranker | None = None,
     embedder: Embedder | None = None,
     client: QdrantClient | None = None,
 ) -> list[Hit]:
@@ -50,16 +54,18 @@ def search(
     client = client or get_client()
     name = collection_name(embedder)
     query_filter = build_filter(only_current, access)
+    # With reranking, fetch a wider pool first, then keep the best k after re-ordering.
+    limit = max(k, config.RERANK_CANDIDATES) if rerank else k
 
     if mode == "dense":
         res = client.query_points(
             name, query=embedder.embed_query(query), using="dense",
-            query_filter=query_filter, limit=k, with_payload=True,
+            query_filter=query_filter, limit=limit, with_payload=True,
         )
     elif mode == "sparse":
         res = client.query_points(
             name, query=sparse_query(query), using="sparse",
-            query_filter=query_filter, limit=k, with_payload=True,
+            query_filter=query_filter, limit=limit, with_payload=True,
         )
     elif mode == "hybrid":
         # Run both searches, then merge by rank (Reciprocal Rank Fusion).
@@ -73,18 +79,24 @@ def search(
                 models.Prefetch(query=sparse_query(query), using="sparse", filter=query_filter, limit=CANDIDATES),
             ],
             query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=k,
+            limit=limit,
             with_payload=True,
         )
     else:
         raise ValueError(f"unknown search mode: {mode}")
-    return [
+    hits = [
         Hit(p.payload["doc_id"], p.payload["title"], p.payload["section"], p.payload["text"], p.score, p.payload)
         for p in res.points
     ]
+    if rerank and hits:
+        reranker = reranker or get_reranker()
+        for hit, score in zip(hits, reranker.scores(query, [h.text for h in hits])):
+            hit.score = score
+        hits.sort(key=lambda h: h.score, reverse=True)
+    return hits[:k]
 
 
 if __name__ == "__main__":
     q = " ".join(sys.argv[1:]) or "how long do refunds take?"
-    for rank, h in enumerate(search(q), 1):
+    for rank, h in enumerate(search(q, rerank=True), 1):
         print(f"{rank}. [{h.score:.3f}] {h.doc_id} > {h.section or '-'}")
