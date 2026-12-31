@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .env
+data/tickets.jsonl
 .qdrant/
 *.egg-info/
 .pytest_cache/

@@ -1,12 +1,28 @@
 """Routing tests. A fake model and a fake search are used, so no API key or downloads are needed."""
+import json
+
+import pytest
 from langchain_core.language_models.fake_chat_models import FakeListChatModel, FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
 
+from kettlebrook import config
 from kettlebrook.agent.graph import NOT_VERIFIED, build_graph, merge_hits, parse_grade, parse_route
-from kettlebrook.agent.tools import lookup_order
+from kettlebrook.agent.tools import lookup_order, sounds_dangerous
 from kettlebrook.retrieve import Hit
 
 HIT = Hit("returns-v2", "Returns", "Refunds", "Refunds take 5-7 business days.", 1.0, {"trust": "official"})
+
+
+@pytest.fixture(autouse=True)
+def tickets_file(tmp_path, monkeypatch):
+    """Tests write tickets to a temporary file, never into the project."""
+    path = tmp_path / "tickets.jsonl"
+    monkeypatch.setattr(config, "TICKETS_PATH", path)
+    return path
+
+
+def tickets(path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 
 def run(replies: list[str], question: str):
@@ -108,3 +124,36 @@ def test_unknown_order_and_wrong_email_look_the_same():
     assert lookup_order("KB-99999", "bob@example.com") is None
     assert lookup_order("KB-10002", "eve@example.com") is None
     assert lookup_order("kb-10002", "BOB@example.com")["order_id"] == "KB-10002"
+
+
+def test_dangerous_product_gets_an_urgent_ticket_without_any_model_call(tickets_file):
+    state, searched = run([], "My Aurora X2 is smoking and smells like burning plastic!")
+    assert "unplug" in state["answer"]
+    assert [t["priority"] for t in tickets(tickets_file)] == ["urgent"]
+    assert searched == []
+
+
+def test_legal_threat_is_handed_to_a_person(tickets_file):
+    state, searched = run(["legal"], "I'm calling my lawyer.")
+    assert state["ticket"]["priority"] == "high"
+    assert state["ticket"]["id"] in state["answer"]
+    assert searched == []
+
+
+def test_coffee_talk_is_not_mistaken_for_danger():
+    assert not sounds_dangerous("My coffee tastes burnt")
+    assert not sounds_dangerous("Do you sell smoked beans?")
+    assert not sounds_dangerous("The price shocked me")
+
+
+def test_very_late_parcel_gets_one_ticket_even_if_asked_twice(tickets_file):
+    first, _ = run_order("Where is KB-10006? frank@example.com", "KB-10006", "frank@example.com")
+    second, _ = run_order("Still no KB-10006! frank@example.com", "KB-10006", "frank@example.com")
+    assert first["ticket"]["id"] == second["ticket"]["id"]
+    assert first["ticket"]["id"] in first["answer"]
+    assert len(tickets(tickets_file)) == 1
+
+
+def test_parcel_that_is_on_time_gets_no_ticket(tickets_file):
+    run_order("Where is KB-10002? bob@example.com", "KB-10002", "bob@example.com")
+    assert tickets(tickets_file) == []

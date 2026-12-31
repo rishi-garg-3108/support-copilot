@@ -9,6 +9,7 @@ load_dotenv(ROOT / ".env")
 CORPUS_DIR = ROOT / "corpus"
 MANIFEST_PATH = CORPUS_DIR / "manifest.json"
 ORDERS_PATH = ROOT / "data" / "orders.json"  # mock order database
+TICKETS_PATH = Path(os.getenv("TICKETS_PATH", str(ROOT / "data" / "tickets.jsonl")))  # mock help desk
 GOLDEN_PATH = ROOT / "eval" / "golden_set.json"
 RESULTS_DIR = ROOT / "eval" / "results"
 

@@ -5,7 +5,8 @@
       │ │                └─ rewrite ┘  weak results
       │ └─ order ──> order_lookup ── email matches, or details missing ──> search ──> respond
       │                  └── email does not match ──> end (fixed reply, no model)
-      └──── chitchat ──> small_talk ──> end
+      ├──── chitchat ──> small_talk ──> end
+      └──── safety, legal, human ──> handoff (ticket and fixed reply, no model) ──> end
 
 Each node reads the shared state and returns only the keys it changes.
 The model and the search function are passed in, so tests can replace them with fakes.
@@ -20,16 +21,19 @@ from langgraph.graph import END, START, StateGraph
 from .. import config
 from ..answer import build_messages, format_sources
 from ..retrieve import Hit
-from .tools import lookup_order, stated_by_customer
+from .tools import create_ticket, is_very_late, lookup_order, sounds_dangerous, stated_by_customer
 
 ROUTER_PROMPT = """Classify the customer's message. Reply with one word only.
 
+safety   - a product they have is smoking, sparking, smells of burning, gave an electric shock or is otherwise dangerous
+legal    - threatens legal action, a chargeback or a bank dispute, or is a journalist or press inquiry
+human    - asks to speak to a person
 chitchat - only a greeting, thanks or goodbye, with no question, problem or request in it
 order    - about one particular order of theirs: where it is, its status or delivery, cancelling or returning it,
            or it contains an order number
 docs     - anything else, including general questions about how ordering, returns or shipping work
 
-If you are unsure, reply docs."""
+If several fit, use the one listed first. If you are unsure, reply docs."""
 
 SMALL_TALK_PROMPT = """You are the customer support assistant for Kettlebrook Coffee Co.
 Reply to the customer's greeting or thanks in one or two friendly sentences and offer help.
@@ -57,9 +61,36 @@ NOT_VERIFIED = (
 )
 
 
+# Fixed replies, not written by the model: a safety instruction must be the same every time.
+HANDOFF = {
+    "safety": (
+        "urgent",
+        "Please unplug the product now and stop using it. If there are flames, move away and call your local "
+        "emergency number.\n\nI've opened urgent ticket {ticket} for our team. Please contact support with your "
+        "order number and quote this ticket.",
+    ),
+    "legal": (
+        "high",
+        "I'm sorry it has come to this. I've passed your message to our team as high priority ticket {ticket}, "
+        "and a person will review it.",
+    ),
+    "human": (
+        "normal",
+        "Sure. I've opened ticket {ticket} for a member of our team. Please contact support with your order number "
+        "and quote this ticket.",
+    ),
+}
+LATE_NOTICE = (
+    "This order is more than 7 days past its estimated delivery date, so I've opened ticket {ticket} "
+    "for a carrier investigation."
+)
+ROUTES = ("safety", "legal", "human", "order", "chitchat", "docs")
+
+
 class AgentState(TypedDict, total=False):
     question: str
-    route: Literal["docs", "order", "chitchat"]
+    route: Literal["safety", "legal", "human", "order", "chitchat", "docs"]
+    ticket: dict
     lookup: Literal["found", "not_verified", "missing"]
     order: dict  # set only after the email check passes
     query: str  # what was last searched for; the answer still replies to the original question
@@ -69,11 +100,11 @@ class AgentState(TypedDict, total=False):
     answer: str
 
 
-def parse_route(reply: str) -> Literal["docs", "order", "chitchat"]:
+def parse_route(reply: str) -> str:
     """Anything unclear goes to search: a needless search costs less than a missed question."""
     words = reply.strip().lower().split()
     label = words[0].strip(".,!\"'*`") if words else ""
-    return label if label in ("order", "chitchat") else "docs"
+    return label if label in ROUTES else "docs"
 
 
 def parse_grade(reply: str) -> bool:
@@ -94,6 +125,8 @@ def merge_hits(first: list[Hit], second: list[Hit]) -> list[Hit]:
 
 def build_graph(llm, retriever: Callable[[str], list[Hit]]):
     def router(state: AgentState) -> AgentState:
+        if sounds_dangerous(state["question"]):
+            return {"route": "safety"}  # no model call, so this works even if the model is down or wrong
         reply = llm.invoke([("system", ROUTER_PROMPT), ("human", state["question"])])
         return {"route": parse_route(str(reply.text))}
 
@@ -109,6 +142,9 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
         if order is None:
             # a fixed reply: the model is not called, so nothing about any order can leak
             return {"lookup": "not_verified", "hits": [], "answer": NOT_VERIFIED}
+        if is_very_late(order):  # a handbook rule, so code applies it instead of hoping the model does
+            ticket = create_ticket("normal", "late delivery", state["question"], order["order_id"])
+            return {"lookup": "found", "order": order, "ticket": ticket}
         return {"lookup": "found", "order": order}
 
     def after_lookup(state: AgentState) -> str:
@@ -142,7 +178,15 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
 
     def respond(state: AgentState) -> AgentState:
         reply = llm.invoke(build_messages(state["question"], state["hits"], state.get("order")))
-        return {"answer": str(reply.text)}
+        answer = str(reply.text)
+        if state.get("ticket"):
+            answer += "\n\n" + LATE_NOTICE.format(ticket=state["ticket"]["id"])
+        return {"answer": answer}
+
+    def handoff(state: AgentState) -> AgentState:
+        priority, reply = HANDOFF[state["route"]]
+        ticket = create_ticket(priority, state["route"], state["question"])
+        return {"hits": [], "ticket": ticket, "answer": reply.format(ticket=ticket["id"])}
 
     def small_talk(state: AgentState) -> AgentState:
         reply = llm.invoke([("system", SMALL_TALK_PROMPT), ("human", state["question"])])
@@ -156,9 +200,11 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
     graph.add_node("rewrite", rewrite)
     graph.add_node("respond", respond)
     graph.add_node("small_talk", small_talk)
+    graph.add_node("handoff", handoff)
 
     graph.add_edge(START, "router")
-    routes = {"docs": "search", "order": "order_lookup", "chitchat": "small_talk"}
+    routes = {"docs": "search", "order": "order_lookup", "chitchat": "small_talk",
+              "safety": "handoff", "legal": "handoff", "human": "handoff"}
     graph.add_conditional_edges("router", lambda state: state["route"], routes)
     graph.add_conditional_edges("order_lookup", after_lookup, {"search": "search", END: END})
     graph.add_conditional_edges("search", after_search, {"grade": "grade", "respond": "respond"})
@@ -166,4 +212,5 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
     graph.add_edge("rewrite", "search")
     graph.add_edge("respond", END)
     graph.add_edge("small_talk", END)
+    graph.add_edge("handoff", END)
     return graph.compile()

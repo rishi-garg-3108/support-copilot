@@ -39,7 +39,9 @@ def main() -> None:
                 print(f"grade: {'enough to answer' if changes['relevant'] else 'weak'}")
             elif node == "order_lookup":
                 print(f"order lookup: {changes['lookup'].replace('_', ' ')}")
-            elif node == "rewrite":
+            if "ticket" in changes:
+                print(f"ticket: {changes['ticket']['id']} ({changes['ticket']['priority']})")
+            if node == "rewrite":
                 print(f"new search query: {changes['query']}")
 
     print("path:", " -> ".join(path))
