@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 CORPUS_DIR = ROOT / "corpus"
 MANIFEST_PATH = CORPUS_DIR / "manifest.json"
+ORDERS_PATH = ROOT / "data" / "orders.json"  # mock order database
 GOLDEN_PATH = ROOT / "eval" / "golden_set.json"
 RESULTS_DIR = ROOT / "eval" / "results"
 

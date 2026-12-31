@@ -37,6 +37,8 @@ def main() -> None:
             state.update(changes)
             if node == "grade":
                 print(f"grade: {'enough to answer' if changes['relevant'] else 'weak'}")
+            elif node == "order_lookup":
+                print(f"order lookup: {changes['lookup'].replace('_', ' ')}")
             elif node == "rewrite":
                 print(f"new search query: {changes['query']}")
 

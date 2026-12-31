@@ -1,9 +1,11 @@
 """The agent graph.
 
     router ── docs ──> search ──> grade ── good enough, or no retries left ──> respond ──> end
-       │                 ^          │
-       │                 └─ rewrite ┘  weak results
-       └──── chitchat ──> small_talk ──> end
+      │ │                ^          │
+      │ │                └─ rewrite ┘  weak results
+      │ └─ order ──> order_lookup ── email matches, or details missing ──> search ──> respond
+      │                  └── email does not match ──> end (fixed reply, no model)
+      └──── chitchat ──> small_talk ──> end
 
 Each node reads the shared state and returns only the keys it changes.
 The model and the search function are passed in, so tests can replace them with fakes.
@@ -18,11 +20,14 @@ from langgraph.graph import END, START, StateGraph
 from .. import config
 from ..answer import build_messages, format_sources
 from ..retrieve import Hit
+from .tools import lookup_order, stated_by_customer
 
 ROUTER_PROMPT = """Classify the customer's message. Reply with one word only.
 
 chitchat - only a greeting, thanks or goodbye, with no question, problem or request in it
-docs     - anything else
+order    - about one particular order of theirs: where it is, its status or delivery, cancelling or returning it,
+           or it contains an order number
+docs     - anything else, including general questions about how ordering, returns or shipping work
 
 If you are unsure, reply docs."""
 
@@ -43,9 +48,20 @@ REWRITE_PROMPT = """Turn the customer's message into a short search query for a 
 Leave out greetings, names, emails and order numbers. Reply with the query only."""
 
 
+ORDER_PROMPT = """If the customer's message has both an order number and an email address, call lookup_order with them.
+Otherwise do not call anything; reply "missing". Never invent either value."""
+
+NOT_VERIFIED = (
+    "I couldn't verify that order. Please check the order number and the email address on the order, "
+    "then send both again."
+)
+
+
 class AgentState(TypedDict, total=False):
     question: str
-    route: Literal["docs", "chitchat"]
+    route: Literal["docs", "order", "chitchat"]
+    lookup: Literal["found", "not_verified", "missing"]
+    order: dict  # set only after the email check passes
     query: str  # what was last searched for; the answer still replies to the original question
     rewrites: int
     hits: list[Hit]
@@ -53,10 +69,11 @@ class AgentState(TypedDict, total=False):
     answer: str
 
 
-def parse_route(reply: str) -> Literal["docs", "chitchat"]:
+def parse_route(reply: str) -> Literal["docs", "order", "chitchat"]:
     """Anything unclear goes to search: a needless search costs less than a missed question."""
     words = reply.strip().lower().split()
-    return "chitchat" if words and words[0].strip(".,!\"'*`") == "chitchat" else "docs"
+    label = words[0].strip(".,!\"'*`") if words else ""
+    return label if label in ("order", "chitchat") else "docs"
 
 
 def parse_grade(reply: str) -> bool:
@@ -79,6 +96,27 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
     def router(state: AgentState) -> AgentState:
         reply = llm.invoke([("system", ROUTER_PROMPT), ("human", state["question"])])
         return {"route": parse_route(str(reply.text))}
+
+    def order_lookup(state: AgentState) -> AgentState:
+        # the model reads the message and chooses the arguments; our code runs the tool
+        model = llm.bind_tools([lookup_order])
+        reply = model.invoke([("system", ORDER_PROMPT), ("human", state["question"])])
+        args = next((call["args"] for call in reply.tool_calls if call["name"] == "lookup_order"), {})
+        order_id, email = str(args.get("order_id", "")), str(args.get("email", ""))
+        if not stated_by_customer(order_id, email, state["question"]):
+            return {"lookup": "missing"}
+        order = lookup_order(order_id, email)
+        if order is None:
+            # a fixed reply: the model is not called, so nothing about any order can leak
+            return {"lookup": "not_verified", "hits": [], "answer": NOT_VERIFIED}
+        return {"lookup": "found", "order": order}
+
+    def after_lookup(state: AgentState) -> str:
+        return END if state["lookup"] == "not_verified" else "search"
+
+    def after_search(state: AgentState) -> str:
+        # order questions are answered from the order record, so grading the documents would only cause retries
+        return "respond" if state["route"] == "order" else "grade"
 
     def search(state: AgentState) -> AgentState:
         query = state.get("query") or state["question"]
@@ -103,7 +141,7 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
         return "rewrite"
 
     def respond(state: AgentState) -> AgentState:
-        reply = llm.invoke(build_messages(state["question"], state["hits"]))
+        reply = llm.invoke(build_messages(state["question"], state["hits"], state.get("order")))
         return {"answer": str(reply.text)}
 
     def small_talk(state: AgentState) -> AgentState:
@@ -112,6 +150,7 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
 
     graph = StateGraph(AgentState)
     graph.add_node("router", router)
+    graph.add_node("order_lookup", order_lookup)
     graph.add_node("search", search)
     graph.add_node("grade", grade)
     graph.add_node("rewrite", rewrite)
@@ -119,8 +158,10 @@ def build_graph(llm, retriever: Callable[[str], list[Hit]]):
     graph.add_node("small_talk", small_talk)
 
     graph.add_edge(START, "router")
-    graph.add_conditional_edges("router", lambda state: state["route"], {"docs": "search", "chitchat": "small_talk"})
-    graph.add_edge("search", "grade")
+    routes = {"docs": "search", "order": "order_lookup", "chitchat": "small_talk"}
+    graph.add_conditional_edges("router", lambda state: state["route"], routes)
+    graph.add_conditional_edges("order_lookup", after_lookup, {"search": "search", END: END})
+    graph.add_conditional_edges("search", after_search, {"grade": "grade", "respond": "respond"})
     graph.add_conditional_edges("grade", after_grade, {"respond": "respond", "rewrite": "rewrite"})
     graph.add_edge("rewrite", "search")
     graph.add_edge("respond", END)
