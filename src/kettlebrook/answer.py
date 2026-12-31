@@ -9,7 +9,9 @@ import sys
 from collections.abc import Iterator
 
 from . import config
-from .retrieve import Hit, search
+from .embeddings import get_embedder
+from .retrieve import Hit, expand_policy_docs, search
+from .store import collection_name, get_client
 
 SYSTEM_PROMPT = """You are the customer support assistant for Kettlebrook Coffee Co. Today's date is {today}.
 
@@ -61,7 +63,13 @@ def get_llm():
 
 def retrieve_for_answer(question: str, **search_args) -> list[Hit]:
     settings = dict(k=config.TOP_K, mode=config.SEARCH_MODE, rerank=config.RERANK)
-    return search(question, **{**settings, **search_args})
+    settings.update(search_args)
+    embedder = settings["embedder"] = settings.get("embedder") or get_embedder()
+    client = settings["client"] = settings.get("client") or get_client()
+    hits = search(question, **settings)
+    if config.EXPAND_POLICIES:
+        hits = expand_policy_docs(hits, client, collection_name(embedder))
+    return hits
 
 
 def stream_answer(question: str, hits: list[Hit], llm=None) -> Iterator[str]:

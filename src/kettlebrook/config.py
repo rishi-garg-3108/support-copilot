@@ -42,6 +42,9 @@ TODAY = os.getenv("TODAY", "2026-12-21")
 # Agent: how many times it may rewrite a query and search again. The cap is what stops it looping.
 MAX_REWRITES = int(os.getenv("MAX_REWRITES", "1"))
 
+# Send the whole policy to the model when any part of it matches
+EXPAND_POLICIES = os.getenv("EXPAND_POLICIES", "true").lower() == "true"
+
 # Chunking
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "900"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))

@@ -42,8 +42,6 @@ REWRITE_PROMPT = """Turn the customer's message into a short search query for a 
 (policies, product guides, promotions). Use the words a policy document would use. Keep product names.
 Leave out greetings, names, emails and order numbers. Reply with the query only."""
 
-MAX_SOURCES = 8  # most passages kept after a retry
-
 
 class AgentState(TypedDict, total=False):
     question: str
@@ -74,7 +72,7 @@ def merge_hits(first: list[Hit], second: list[Hit]) -> list[Hit]:
         for hits in (first, second):
             if i < len(hits):
                 merged.setdefault(hits[i].text, hits[i])
-    return list(merged.values())[:MAX_SOURCES]
+    return list(merged.values())
 
 
 def build_graph(llm, retriever: Callable[[str], list[Hit]]):

@@ -96,6 +96,27 @@ def search(
     return hits[:k]
 
 
+def expand_policy_docs(hits: list[Hit], client: QdrantClient, name: str) -> list[Hit]:
+    """When any part of a policy matches, return the whole policy.
+
+    A policy's rules depend on each other (return window, restocking fee, label fee), and search often finds
+    only some of them. Each policy stays where its best match ranked, with its sections in document order.
+    """
+    expanded: list[Hit] = []
+    added: set[str] = set()
+    for hit in hits:
+        if hit.payload.get("category") != "policy":
+            expanded.append(hit)
+        elif hit.doc_id not in added:
+            added.add(hit.doc_id)
+            same_doc = models.FieldCondition(key="doc_id", match=models.MatchValue(value=hit.doc_id))
+            points, _ = client.scroll(name, scroll_filter=models.Filter(must=[same_doc]), limit=100, with_payload=True)
+            for p in sorted(points, key=lambda p: p.payload["chunk_index"]):
+                data = p.payload
+                expanded.append(Hit(data["doc_id"], data["title"], data["section"], data["text"], hit.score, data))
+    return expanded
+
+
 if __name__ == "__main__":
     q = " ".join(sys.argv[1:]) or "how long do refunds take?"
     for rank, h in enumerate(search(q, rerank=True), 1):
