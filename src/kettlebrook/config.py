@@ -39,6 +39,9 @@ TOP_K = int(os.getenv("TOP_K", "5"))
 # The mock world's date: order data and sale deadlines are written around it
 TODAY = os.getenv("TODAY", "2026-12-21")
 
+# Agent: how many times it may rewrite a query and search again. The cap is what stops it looping.
+MAX_REWRITES = int(os.getenv("MAX_REWRITES", "1"))
+
 # Chunking
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "900"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
